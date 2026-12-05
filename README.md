@@ -2,7 +2,9 @@
 
 Layout and Bash key scripts that turn an Elgato Stream Deck Neo into a coding macro pad on a Mac.
 
-No CI or licence badges: the repository has no CI workflow and no licence file yet. There is no
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
+No CI badge: the repository has no CI workflow yet. There is no
 screenshot either, because the layout has not been built on the device yet; the key grids below are
 the design.
 
@@ -239,4 +241,4 @@ Links: [Key Logic](https://www.elgato.com/explorer/products/stream-deck/key-logi
 
 ## Licence
 
-No licence file yet.
+MIT. See [LICENSE](LICENSE).
