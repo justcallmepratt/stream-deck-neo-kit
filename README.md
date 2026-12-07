@@ -204,6 +204,7 @@ sponsored or endorsed by Elgato or Corsair.
 | Open pull request | [`scripts/open-pr.command`](scripts/open-pr.command) |
 | Health check (spare key) | [`scripts/health-check.command`](scripts/health-check.command) |
 | Start coding and Wind down routines (Mac and PC) | [`routines/`](routines/README.md) |
+| PC gaming mode (Playnite and Stream Deck) | [`routines/README.md#gaming-mode-pc`](routines/README.md#gaming-mode-pc) |
 | Claude Code setup | [`PROMPT.md`](PROMPT.md) |
 | Pages 1 and 3, Dashboards key | Built in the Stream Deck app; no files in this repo |
 
