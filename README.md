@@ -203,6 +203,7 @@ sponsored or endorsed by Elgato or Corsair.
 | Git push | [`scripts/git-push.command`](scripts/git-push.command) |
 | Open pull request | [`scripts/open-pr.command`](scripts/open-pr.command) |
 | Health check (spare key) | [`scripts/health-check.command`](scripts/health-check.command) |
+| Start coding and Wind down routines (Mac and PC) | [`routines/`](routines/README.md) |
 | Claude Code setup | [`PROMPT.md`](PROMPT.md) |
 | Pages 1 and 3, Dashboards key | Built in the Stream Deck app; no files in this repo |
 

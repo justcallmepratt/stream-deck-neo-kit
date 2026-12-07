@@ -1,0 +1,15 @@
+# Voice Monkey trigger URLs, one per scene: name=URL
+# 1. Copy this file to urls.env (same folder).
+# 2. Paste each trigger URL from voicemonkey.io after its "=".
+# These URLs carry your Voice Monkey token. Keep urls.env private: it is
+# gitignored, and the scripts never print it. Leave a line empty to skip it.
+# The same file works on the Mac and the PC.
+work=
+bedtime=
+chill=
+movie=
+gaming=
+leaving=
+morning=
+lights_on=
+lights_off=
