@@ -1,5 +1,5 @@
 # Copies the Windows routines into %USERPROFILE%\StreamDeck.
-# Never overwrites your config.ps1 or smart-home\urls.env; asks before replacing
+# Never overwrites your config.ps1, gaming-mode.config.ps1 or smart-home\urls.env; asks before replacing
 # a routine script that differs. Changes no system settings.
 param([string]$Destination = (Join-Path $HOME 'StreamDeck'))
 
@@ -17,7 +17,8 @@ function Copy-RoutineFile([string]$Relative) {
 }
 
 foreach ($f in 'Start-Coding.ps1', 'Wind-Down.ps1', 'Run-Backend.ps1', 'RoutineLib.ps1',
-               'Start-Coding.cmd', 'Wind-Down.cmd', 'smart-home\urls.example', 'smart-home\.gitignore') {
+               'Start-Coding.cmd', 'Wind-Down.cmd', 'smart-home\urls.example', 'smart-home\.gitignore',
+               'Gaming-Mode.ps1', 'Gaming-On.cmd', 'Gaming-Off.cmd') {
   Copy-RoutineFile $f
 }
 if (Test-Path (Join-Path $Destination 'config.ps1')) {
@@ -25,6 +26,12 @@ if (Test-Path (Join-Path $Destination 'config.ps1')) {
 } else {
   Copy-Item (Join-Path $PSScriptRoot 'config.ps1') $Destination
   Write-Host 'installed config.ps1'
+}
+if (Test-Path (Join-Path $Destination 'gaming-mode.config.ps1')) {
+  Write-Host 'kept your gaming-mode.config.ps1'
+} else {
+  Copy-Item (Join-Path $PSScriptRoot 'gaming-mode.config.ps1') $Destination
+  Write-Host 'installed gaming-mode.config.ps1'
 }
 # Files copied from a download carry a "came from the internet" mark; clear it
 # on these files only, so the .cmd wrappers can run them.

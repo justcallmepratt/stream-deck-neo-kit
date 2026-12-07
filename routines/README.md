@@ -102,6 +102,65 @@ A run with no warnings closes itself after 8 seconds. A run with warnings waits 
 | `QUIT_AT_WIND_DOWN` | `$CloseAtWindDown` | IntelliJ IDEA, Postman |
 | `LIGHTS_START_SCENE` / `LIGHTS_WIND_DOWN_SCENE` | same names with `$` | work / bedtime |
 
+## Gaming mode (PC)
+
+Gaming mode sets the PC up when a game starts and puts it back when the game closes.
+Playnite runs it automatically; two Stream Deck keys run it by hand for games started elsewhere.
+
+**When a game starts**
+
+1. Lights go to the `gaming` scene (Voice Monkey and Alexa, from `smart-home\urls.env`).
+2. The playback device switches to your headset (`$HeadsetName`, default HyperX Cloud Alpha).
+3. Google Drive closes, so syncing doesn't compete with the game for disk and network. It is skipped when the game itself lives on a Drive folder.
+4. Optional: the High performance power plan (off by default, see below) and closing programs you list.
+
+**When it closes**
+
+The previous playback device, power plan and Google Drive come back, using what the start step saved in `%LOCALAPPDATA%\StreamDeckRoutines\gaming-mode.json`. Then the lights go to `chill`.
+
+- **Two games at once:** it stays on until the last one closes.
+- **A crash or restart mid-game:** the saved settings stay. The next Gaming off, or the next game's exit, still puts them back.
+- **Something can't be put back:** it keeps that part and warns. Press Gaming off to try again.
+- **Playnite runs:** these are hidden, so a run with warnings shows a tray message and writes `gaming-mode-start.log` or `gaming-mode-stop.log` in the same folder.
+- **Only the default playback device changes**, so a separate communications device (for Discord, say) stays put. That needs AudioDeviceCmdlets 3.1 or later; older versions switch both.
+
+By default only Destiny 2 and Warframe trigger it (`$GamingModeGames`). Empty the list to use it for every game.
+
+### Set up
+
+1. Run `Install.ps1` again. It adds `Gaming-Mode.ps1`, `Gaming-On.cmd`, `Gaming-Off.cmd` and `gaming-mode.config.ps1`, and keeps your other settings.
+2. Add a `gaming=` and a `chill=` Voice Monkey URL to `smart-home\urls.env`. Each starts an Alexa routine that sets the Govee bulbs.
+3. Audio switching uses the AudioDeviceCmdlets PowerShell module, which isn't part of Windows. Without it, gaming mode warns and leaves audio alone. To add it, read the module's page on the PowerShell Gallery first, then run `Install-Module AudioDeviceCmdlets -Scope CurrentUser` in **Windows PowerShell** (`powershell.exe`), not PowerShell 7, which installs modules where gaming mode doesn't look.
+4. In Playnite, open Settings > Scripts. Paste `routines\windows\playnite\before-game.ps1` into "Execute before starting a game" and `routines\windows\playnite\after-game.ps1` into "Execute after exiting a game". Both start gaming mode in a hidden window, so Playnite and the game never wait for it. They expect the default install folder, `%USERPROFILE%\StreamDeck`; change the path in both if you installed elsewhere.
+5. Start Warframe from Playnite once, close it, and read `gaming-mode-start.log` and `gaming-mode-stop.log` in `%LOCALAPPDATA%\StreamDeckRoutines` to check each step.
+
+### OpenDeck buttons
+
+| Button | PC command |
+|---|---|
+| Gaming on | `cmd.exe /c start "" "%USERPROFILE%\StreamDeck\Gaming-On.cmd"` |
+| Gaming off | `cmd.exe /c start "" "%USERPROFILE%\StreamDeck\Gaming-Off.cmd"` |
+
+### Why the power plan is off by default
+
+On a single-chiplet X3D CPU like the Ryzen 7 7800X3D, the Balanced plan already boosts fully in games. High performance mostly adds heat and idle power, which matters in a Florida room.
+Set `$SwitchPowerPlan = $true` to compare with a frame-time capture before and after.
+
+### Set these once instead
+
+These help more than anything a script can switch, and they don't need switching back:
+
+- **Do Not Disturb while gaming:** Settings > System > Notifications > Turn on do not disturb automatically > "When playing a game".
+- **Game Mode on**, and **Xbox Game Bar background recording off** if you don't use it.
+- **G-SYNC:** on, with V-Sync on in the NVIDIA Control Panel, V-Sync off in games, and a frame cap 3 below the refresh rate. Keep NVIDIA Reflex on in Destiny 2.
+- **RAM:** EXPO enabled in the BIOS, and Task Manager > Memory showing the rated speed.
+
+### What it will never do
+
+- Kill a game, a game launcher you didn't list, or anything other than Google Drive and the programs in `$CloseAtGameStart`.
+- Change BIOS, driver, GPU or fan settings, or install anything.
+- Print or pass the Voice Monkey URLs on the command line.
+
 ## Known gap in the kit
 
 `run-backend.command` doesn't load `backend/.env`, so the backend can start without the database password.
@@ -110,9 +169,9 @@ Prefer `backend/run-dev.sh`, which does. On the PC, `Run-Backend.ps1` loads `.en
 ## Uninstall
 
 Mac: delete `start-coding.command`, `wind-down.command`, `routines.conf`, `lib/routine-lib.sh` and `smart-home/` from `~/StreamDeck`, and `~/.stream-deck-routines`.
-PC: delete the routine files from `%USERPROFILE%\StreamDeck` and `%LOCALAPPDATA%\StreamDeckRoutines`.
+PC: delete the routine files (gaming mode included) from `%USERPROFILE%\StreamDeck` and `%LOCALAPPDATA%\StreamDeckRoutines`, and clear the two Playnite script boxes.
 
 ## Tests
 
 - Mac: `bash tests/run-mac-tests.sh` runs both routines against stubbed apps, Docker and git. 37 of 37 pass, and shellcheck is clean.
-- PC: the PowerShell scripts were reviewed line by line but not run, since no Windows machine was available. Run them once by hand before wiring the keys.
+- PC: the PowerShell scripts, gaming mode included, were reviewed line by line but not run, since no Windows machine was available. Run them once by hand before wiring the keys.
